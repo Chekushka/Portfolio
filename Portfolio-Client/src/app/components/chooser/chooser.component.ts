@@ -19,6 +19,6 @@ export class ChooserComponent implements OnInit {
 
   ngOnInit(): void {
     this.profileService.getBySlug('unity').subscribe(p => this.unityProfile.set(p));
-    this.profileService.getBySlug('dotnet').subscribe(p => this.dotnetProfile.set(p));
+    this.profileService.getBySlug('dev').subscribe(p => this.dotnetProfile.set(p));
   }
 }

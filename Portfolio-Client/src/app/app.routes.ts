@@ -13,6 +13,8 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   { path: 'login', component: LoginComponent },
+  // NOTE: old /dotnet links (CVs, shared URLs) predate the rename to /dev.
+  { path: 'dotnet', redirectTo: 'dev' },
   { path: ':slug', component: ProfilePageComponent },
   { path: '**', redirectTo: '' }
 ];

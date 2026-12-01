@@ -79,7 +79,7 @@ export class ProfilePageComponent implements OnInit, OnDestroy {
   isUnity = computed(() => this.profile().themeKey === 'unity');
   highlights = computed(() => HIGHLIGHTS[this.profile().themeKey] ?? []);
   // The profile set is fixed at two (seeded), so the "other" profile is always known.
-  otherSlug = computed(() => (this.profile().slug === 'dotnet' ? 'unity' : 'dotnet'));
+  otherSlug = computed(() => (this.profile().slug === 'dev' ? 'unity' : 'dev'));
 
   projectCount = computed(() => this.projects().length);
 

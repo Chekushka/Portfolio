@@ -14,7 +14,7 @@ custom CMS-style admin panel so content stays fresh without touching code.
 - **Split-screen chooser** — the landing page (`/`) is a 50/50 Unity | .NET picker that
   expands on hover and is fully keyboard-navigable; it stacks vertically on mobile.
 - **Two themed profiles** — `/unity` (warm, game aesthetic with a floating-coin
-  mini-game) and `/dotnet` (monochrome dark with animated code-symbol particles). Theme is
+  mini-game) and `/dev` (monochrome dark with animated code-symbol particles). Theme is
   driven by a `themeKey` on the profile and applied as a host CSS class.
 - **Per-profile project ordering** — projects belong to a profile and carry an explicit
   order; the admin panel reorders them with ↑↓ buttons.
