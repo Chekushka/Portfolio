@@ -24,7 +24,7 @@ interface FloatingCoin {
 // Hardcoded per theme by design (see TASKS.md "Theme-conditional hero badges").
 const HIGHLIGHTS: Record<string, string[]> = {
   unity: ['Unity', 'Mobile', '100K+ downloads'],
-  dotnet: ['ASP.NET Core', 'EF Core', 'REST APIs'],
+  dotnet: ['Claude Code', 'MCP', 'Agentic Workflows'],
 };
 
 @Component({
