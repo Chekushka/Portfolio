@@ -58,7 +58,7 @@ public class AppDbContext : DbContext
                 PhotoUrl = "https://placehold.co/400x400/6366f1/white?text=S",
                 CvUrl = "#",
                 Email = "hello@example.com",
-                Slug = "dotnet",
+                Slug = "dev",
                 ThemeKey = "dotnet",
                 ProjectsStatLabel = "PROJECTS",
                 Stat2Label = "YRS XP",

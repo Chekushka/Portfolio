@@ -68,6 +68,6 @@ question is resolved as "known debt, deferred" (see Infra/Content table above).
 
 ## Recommended Implementation Order
 1. Replace placeholder seed values (email, CV, photos) with real data.
-2. Add real .NET projects to the dotnet profile (otherwise `/dotnet` renders an empty grid).
+2. Add real .NET projects to the dotnet profile (otherwise `/dev` renders an empty grid).
 3. Theme scope fix (see Frontend table) — background/content theme mismatch on the dotnet
    profile.

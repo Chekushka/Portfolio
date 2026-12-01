@@ -8,7 +8,7 @@
 
 Personal developer portfolio at **chekuns.dev**. Originally a single-profile site;
 as of the multi-profile update (tip `b99e60b3`) it serves **two selectable profiles**
-— `unity` (game dev) and `dotnet` (.NET dev) — each with its own slug, theme, and
+— `unity` (game dev) and `dev` (AI-agentic dev, theme key `dotnet`) — each with its own slug, theme, and
 ordered project list. Root `/` is a split-screen chooser between the two. Content is
 edited through a JWT-protected admin panel; nothing about the profiles requires a code
 change to update copy, projects, tags, or contact links.
@@ -93,7 +93,7 @@ UserProfile
 ```
 Invariants:
 - Exactly **two** rows exist, seeded by `AddMultiProfile` (`Id=1` slug `unity`,
-  `Id=2` slug `dotnet`). **No create/delete endpoint** — the set of profiles is fixed
+  `Id=2` slug `dev`, theme key `dotnet`). **No create/delete endpoint** — the set of profiles is fixed
   in the seed. Don't add multi-profile-create logic.
 - `ThemeKey` is **seed-only**. `UpdateProfileBySlug` does not touch it (nor `Slug`).
   Changing a theme or adding a third = migration + a new `body.theme-X` block in
@@ -126,7 +126,7 @@ Icon resolution: `iconKey → /assets/icons/{key}.svg`, else `customIconUrl`, el
 | Method | Route | Auth | Purpose |
 |---|---|---|---|
 | GET | `/api/profile` | — | Legacy: returns `Id=1`. See Gotchas. |
-| GET | `/api/profile/{slug}` | — | Profile by slug (`unity`/`dotnet`). |
+| GET | `/api/profile/{slug}` | — | Profile by slug (`unity`/`dev`). |
 | PUT | `/api/profile` | ✔ | Legacy: forces `Id=1`, whole-entity Modified. **Avoid.** |
 | PUT | `/api/profile/{slug}` | ✔ | Updates 6 fields; ignores `Slug`/`ThemeKey`. |
 | GET | `/api/project?profileId=` | — | Projects for a profile, ordered by `Order`. |

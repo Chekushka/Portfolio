@@ -5,7 +5,7 @@
     class="half theme-unity"
     routerLink="/unity"
     [class.expanded]="hoveredSlug() === 'unity'"
-    [class.shrunk]="hoveredSlug() === 'dotnet'"
+    [class.shrunk]="hoveredSlug() === 'dev'"
     (mouseenter)="hoveredSlug.set('unity')"
     (mouseleave)="hoveredSlug.set(null)"
   >
@@ -29,10 +29,10 @@
 
   <a
     class="half theme-dotnet"
-    routerLink="/dotnet"
-    [class.expanded]="hoveredSlug() === 'dotnet'"
+    routerLink="/dev"
+    [class.expanded]="hoveredSlug() === 'dev'"
     [class.shrunk]="hoveredSlug() === 'unity'"
-    (mouseenter)="hoveredSlug.set('dotnet')"
+    (mouseenter)="hoveredSlug.set('dev')"
     (mouseleave)="hoveredSlug.set(null)"
   >
     <div class="half-inner">

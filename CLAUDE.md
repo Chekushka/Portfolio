@@ -11,7 +11,7 @@ this repository.
 
 Two-profile developer portfolio: ASP.NET Core 8 REST API backend + Angular 21 SPA
 frontend, backed by SQLite (`portfolio.db`) locally, PostgreSQL-ready for prod. Root `/`
-is a split-screen chooser between two profiles — `unity` and `dotnet` — each with its own
+is a split-screen chooser between two profiles — `unity` and `dev` — each with its own
 slug, theme, and ordered project list, all editable from a JWT-protected admin panel.
 
 ## Commands
@@ -38,7 +38,7 @@ npx prettier --write src/         # Format code
 ### Backend (`Portfolio/`)
 
 - **Two profiles**, seeded by the `AddMultiProfile` migration: `Id=1` slug `unity`,
-  `Id=2` slug `dotnet`. The set is fixed in the seed — there is **no profile
+  `Id=2` slug `dev` (renamed from `dotnet` by `RenameDotnetSlugToDev`; theme key is still `dotnet`, and the SPA redirects `/dotnet` → `/dev`). The set is fixed in the seed — there is **no profile
   create/delete endpoint**; don't add multi-profile-create logic.
 - `UserProfile` has `Slug` (unique index) and `ThemeKey` (default `"unity"`). `ThemeKey`
   is **seed-only** — `PUT /api/profile/{slug}` updates Name/Role/Bio/PhotoUrl/CvUrl/Email

@@ -82,7 +82,7 @@ export class AdminComponent implements OnInit {
   loadProfiles() {
     forkJoin([
       this.profileService.getBySlug('unity'),
-      this.profileService.getBySlug('dotnet')
+      this.profileService.getBySlug('dev')
     ]).subscribe({
       next: ([unity, dotnet]) => {
         this.profiles.set([unity, dotnet]);

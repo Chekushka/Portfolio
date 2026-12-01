@@ -201,7 +201,7 @@ namespace Portfolio.Migrations
                             PhotoUrl = "https://placehold.co/400x400/6366f1/white?text=S",
                             ProjectsStatLabel = "PROJECTS",
                             Role = ".NET Developer",
-                            Slug = "dotnet",
+                            Slug = "dev",
                             Stat2Label = "YRS XP",
                             Stat2Value = "4+",
                             ThemeKey = "dotnet"
