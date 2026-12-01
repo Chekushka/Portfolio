@@ -1,11 +1,13 @@
 import {
-  Component, ElementRef, Renderer2,
+  Component, DestroyRef, ElementRef, Renderer2,
   inject, OnInit, OnDestroy, signal, computed, viewChild
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MarkdownModule } from 'ngx-markdown';
+import { catchError, map, of, switchMap, tap } from 'rxjs';
 
 import { ProjectService, Project } from '../../services/project.service';
 import { ProfileService, UserProfile } from '../../services/profile.service';
@@ -44,6 +46,7 @@ export class ProfilePageComponent implements OnInit, OnDestroy {
   private title = inject(Title);
   private renderer = inject(Renderer2);
   private document = inject(DOCUMENT);
+  private destroyRef = inject(DestroyRef);
 
   private projectDialog = viewChild<ElementRef<HTMLDialogElement>>('projectDialog');
   private coinIdCounter = 0;
@@ -102,28 +105,39 @@ export class ProfilePageComponent implements OnInit, OnDestroy {
   });
 
   ngOnInit(): void {
-    const slug = this.route.snapshot.paramMap.get('slug') ?? '';
-    this.profileService.getBySlug(slug).subscribe({
-      next: (data) => {
-        const themeKey = data.themeKey || 'unity';
-        this.profile.set(data);
-        this.isLoaded.set(true);
-        this.applyBodyTheme(themeKey);
-        this.themeService.activeTheme.set(themeKey);
-        this.title.setTitle([data.name, data.role].filter(Boolean).join(' · ') || this.defaultTitle);
-        this.projectService.getByProfileId(data.id).subscribe(p => this.projects.set(p));
-        if (themeKey === 'unity') this.startCoinGame();
-      },
-      error: () => this.router.navigate([''])
-    });
+    // The router reuses this component when only :slug changes (the header's profile
+    // switch), so the snapshot alone would leave the old profile on screen.
+    this.route.paramMap
+      .pipe(
+        map(params => params.get('slug') ?? ''),
+        tap(() => {
+          this.stopCoinGame();
+          this.isLoaded.set(false);
+          this.projects.set([]);
+        }),
+        switchMap(slug => this.profileService.getBySlug(slug)),
+        tap(data => {
+          const themeKey = data.themeKey || 'unity';
+          this.profile.set(data);
+          this.isLoaded.set(true);
+          this.applyBodyTheme(themeKey);
+          this.themeService.activeTheme.set(themeKey);
+          this.title.setTitle([data.name, data.role].filter(Boolean).join(' · ') || this.defaultTitle);
+          if (themeKey === 'unity') this.startCoinGame();
+        }),
+        switchMap(data => this.projectService.getByProfileId(data.id).pipe(catchError(() => of([])))),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: projects => this.projects.set(projects),
+        error: () => this.router.navigate([''])
+      });
 
     this.contactMethodService.getMethods().subscribe(data => this.contactMethods.set(data));
   }
 
   ngOnDestroy(): void {
-    if (this.spawnTimeout) clearTimeout(this.spawnTimeout);
-    if (this.spawnInterval) clearInterval(this.spawnInterval);
-    this.despawnTimeouts.forEach(t => clearTimeout(t));
+    this.stopCoinGame();
     if (this.bodyThemeClass) {
       this.renderer.removeClass(this.document.body, this.bodyThemeClass);
     }
@@ -185,6 +199,16 @@ export class ProfilePageComponent implements OnInit, OnDestroy {
     this.spawnInterval = setInterval(() => {
       if (this.floatingCoins().length < 2) this.spawnCoin();
     }, 10000);
+  }
+
+  private stopCoinGame(): void {
+    if (this.spawnTimeout) clearTimeout(this.spawnTimeout);
+    if (this.spawnInterval) clearInterval(this.spawnInterval);
+    this.spawnTimeout = null;
+    this.spawnInterval = null;
+    this.despawnTimeouts.forEach(t => clearTimeout(t));
+    this.despawnTimeouts.clear();
+    this.floatingCoins.set([]);
   }
 
   private spawnCoin(): void {

@@ -1,7 +1,8 @@
 import { TestBed } from "@angular/core/testing";
 import { provideHttpClient } from "@angular/common/http";
-import { provideHttpClientTesting } from "@angular/common/http/testing";
-import { provideRouter } from "@angular/router";
+import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
+import { ActivatedRoute, ParamMap, convertToParamMap, provideRouter } from "@angular/router";
+import { BehaviorSubject } from "rxjs";
 import { provideMarkdown } from "ngx-markdown";
 import { ProfilePageComponent } from "./profile-page.component";
 import { Project } from "../../services/project.service";
@@ -84,5 +85,41 @@ describe("ProfilePageComponent hero stats", () => {
       { label: "GAMES", value: "1+" },
       { label: "DOWNLOADS", value: "100K+" },
     ]);
+  });
+});
+
+describe("ProfilePageComponent slug changes", () => {
+  // The router reuses this component when only :slug changes (e.g. the header's
+  // Unity | AI Agents switch), so the route is faked with a live paramMap.
+  const paramMap = new BehaviorSubject<ParamMap>(convertToParamMap({ slug: "unity" }));
+
+  beforeEach(() => {
+    paramMap.next(convertToParamMap({ slug: "unity" }));
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        provideMarkdown(),
+        {
+          provide: ActivatedRoute,
+          useValue: { paramMap },
+        },
+      ],
+    });
+  });
+
+  it("loads the new profile when the slug changes on the same component", () => {
+    const httpMock = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(ProfilePageComponent);
+    fixture.componentInstance.ngOnInit();
+    httpMock.expectOne((req) => req.url.endsWith("/profile/unity")).flush(makeProfile({}));
+
+    paramMap.next(convertToParamMap({ slug: "dev" }));
+    httpMock
+      .expectOne((req) => req.url.endsWith("/profile/dev"))
+      .flush(makeProfile({ id: 2, slug: "dev", themeKey: "dotnet" }));
+
+    expect(fixture.componentInstance.profile().slug).toBe("dev");
   });
 });
